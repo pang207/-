@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonpetal Gambit — a sigil card duel</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<main id="stage">
+  <!-- ======================= TITLE ======================= -->
+  <section id="title-screen" class="screen">
+    <div class="title-moon" aria-hidden="true"><span class="title-moon-core"></span></div>
+    <p class="title-kicker">A SIGIL CARD DUEL IN THE GLASS GARDEN</p>
+    <h1 class="title-name">Moonpetal<br><span>Gambit</span></h1>
+    <p class="title-tag">Play Sun, Moon and Star in one turn to wake the
+      <strong>Resonance</strong>. Chain the same sigil to make petals bloom harder.
+      Read the Warden's intent — then break the glass.</p>
+
+    <div class="title-cards" aria-hidden="true">
+      <div class="mini-card sigil-sun"><b>2</b><i>☀</i><em>Dawn Lance</em><small>Deal 7</small></div>
+      <div class="mini-card sigil-moon raised"><b>1</b><i>☾</i><em>Petal Veil</em><small>Shield 6</small></div>
+      <div class="mini-card sigil-star"><b>0</b><i>✦</i><em>Spark Seed</em><small>+1 energy</small></div>
+    </div>
+
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button class="diff-btn" data-diff="sprout">🌱 Sprout<small>Warden 36 ♥</small></button>
+      <button class="diff-btn selected" data-diff="adept">🌸 Adept<small>Warden 46 ♥</small></button>
+      <button class="diff-btn" data-diff="master">🌑 Master<small>Warden 56 ♥</small></button>
+    </div>
+
+    <button id="start-btn" class="big-btn">▶ &nbsp;Enter the Garden</button>
+    <p class="title-keys">Mouse or keys <kbd>1</kbd>–<kbd>7</kbd> play a card ·
+      <kbd>Space</kbd> end turn · <kbd>H</kbd> help · <kbd>M</kbd> sound</p>
+  </section>
+
+  <!-- ======================= TABLE ======================= -->
+  <section id="table-screen" class="screen hidden">
+    <header id="topbar">
+      <div class="brand">☾ Moonpetal Gambit</div>
+      <div id="round-banner">Round 1</div>
+      <div class="top-actions">
+        <span id="score-chip" title="Petals earned">🌸 <b id="score">0</b></span>
+        <button id="help-btn" class="icon-btn" title="Help (H)">?</button>
+        <button id="sound-btn" class="icon-btn" title="Sound (M)">♪</button>
+        <button id="restart-btn" class="icon-btn" title="Restart duel">↻</button>
+      </div>
+    </header>
+
+    <div id="opponent-row" class="duelist-row">
+      <div class="portrait warden" id="warden-portrait">
+        <div class="portrait-art" aria-hidden="true">◆</div>
+        <div class="portrait-name">The Glass Warden</div>
+        <div class="life-bar"><span id="opp-life-fill"></span></div>
+        <div class="life-text"><b id="opp-life">46</b> ♥ <span id="opp-shield" class="shield-chip hidden">🛡 0</span></div>
+      </div>
+
+      <div id="opp-hand" class="hand opp-hand" aria-label="Opponent hand"></div>
+
+      <div id="intent-box">
+        <div class="intent-label">WARDEN INTENT</div>
+        <div id="intent-icon">⚔</div>
+        <div id="intent-text">Strike 6</div>
+        <div id="intent-sub">next turn</div>
+      </div>
+    </div>
+
+    <div id="center-row">
+      <div class="pile" id="opp-pile"><span class="pile-count" id="opp-deck">18</span><small>Warden deck</small></div>
+
+      <div id="arena">
+        <div id="played-slot" aria-live="polite"></div>
+        <div id="banner" class="hidden"></div>
+        <div id="resonance" title="Play Sun, Moon and Star in one turn">
+          <span class="res-label">RESONANCE</span>
+          <span class="res-gem sigil-sun" data-sigil="sun">☀</span>
+          <span class="res-gem sigil-moon" data-sigil="moon">☾</span>
+          <span class="res-gem sigil-star" data-sigil="star">✦</span>
+          <span id="chain-label"></span>
+        </div>
+      </div>
+
+      <div id="log-box"><ul id="log"></ul></div>
+    </div>
+
+    <div id="player-row" class="duelist-row">
+      <div class="portrait gardener" id="player-portrait">
+        <div class="portrait-art" aria-hidden="true">☾</div>
+        <div class="portrait-name">You, the Gardener</div>
+        <div class="life-bar player"><span id="player-life-fill"></span></div>
+        <div class="life-text"><b id="player-life">34</b> ♥ <span id="player-shield" class="shield-chip hidden">🛡 0</span></div>
+        <div id="energy-row" title="Energy"><span id="energy-pips"></span><b id="energy-text">3/3</b></div>
+      </div>
+
+      <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+
+      <div id="turn-box">
+        <button id="end-turn-btn" class="big-btn small">End Turn ⏎</button>
+        <div class="pile-mini">Deck <b id="player-deck">18</b> · Discard <b id="player-discard">0</b></div>
+        <div id="turn-hint">Play cards, then end your turn.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= END ======================= -->
+  <section id="end-screen" class="screen hidden">
+    <div id="end-card">
+      <div id="end-icon">🌸</div>
+      <h2 id="end-title">The Glass Breaks</h2>
+      <p id="end-text">Moonpetals rain over the garden.</p>
+      <div id="end-stats"></div>
+      <button id="again-btn" class="big-btn">↻ &nbsp;Duel Again</button>
+      <button id="title-btn" class="ghost-btn">Back to title</button>
+    </div>
+  </section>
+
+  <!-- ======================= HELP ======================= -->
+  <section id="help-screen" class="screen hidden">
+    <div id="help-card">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>Goal:</b> bring the Glass Warden to 0 ♥ before it shatters you.</li>
+        <li><b>Energy:</b> refills and grows by 1 each round (max 6). Cards cost the number in their corner.</li>
+        <li><b>☀ Sun</b> strikes · <b>☾ Moon</b> shields &amp; heals · <b>✦ Star</b> draws &amp; sparks energy.</li>
+        <li><b>Resonance:</b> play all three sigils in one turn → 4 bonus damage and draw a card.</li>
+        <li><b>Petal Chain:</b> play the same sigil twice in a row → the second card blooms for +2.</li>
+        <li><b>Intent:</b> the Warden telegraphs its next move. Shield before a big Strike; race a Mend.</li>
+        <li><b>Phases:</b> at 15 ♥ the glass cracks (+1 damage); at 8 ♥ it enrages. Finish fast — or guard well.</li>
+        <li>Shield absorbs damage first and fades at the start of your next turn.</li>
+      </ul>
+      <button id="help-close" class="big-btn small">Back to the duel</button>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
